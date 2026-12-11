@@ -2,7 +2,6 @@ import { defineCollection, z } from "astro:content";
 import { glob } from "astro/loaders";
 import { SITE } from "@/config";
 import { isLocale, SUPPORTED_LOCALES, type Locale } from "@/i18n/config";
-import { TRANSLATION_PROVIDER } from "@/content/translationContract.mjs";
 
 export const BLOG_PATH = "src/data/blog";
 export const PAGES_PATH = "src/data/pages";
@@ -16,13 +15,14 @@ const translationSchema = z
         message: `translation.sourceLocale must be one of: ${SUPPORTED_LOCALES.join(", ")}`,
       }
     ),
-    provider: z.literal(TRANSLATION_PROVIDER),
+    provider: z.string().trim().min(1),
     model: z
       .string()
       .min(1, "translation.model must not be empty")
       .refine(value => value.trim() === value, {
         message: "translation.model must not have surrounding whitespace",
       }),
+    reasoningEffort: z.string().trim().min(1).optional(),
   })
   .strict();
 
