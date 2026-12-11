@@ -1,7 +1,7 @@
 import type { Locale } from "./config";
 
 /**
- * Format a post date with the active locale and content timezone.
+ * Format a post date and time with the active locale and content timezone.
  * @param value Date value to format.
  * @param locale Active locale.
  * @param timeZone IANA timezone used by the content.
@@ -16,6 +16,10 @@ export function formatPostDate(
     day: "numeric",
     month: "short",
     year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hourCycle: "h23",
     timeZone,
   }).format(value);
 }
