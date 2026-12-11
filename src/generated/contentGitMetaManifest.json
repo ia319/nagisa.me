@@ -1,6 +1,28 @@
 {
   "version": 1,
   "entries": {
+    "src/data/blog/_template.md": {
+      "commitCount": 1,
+      "firstCommitted": {
+        "hash": "49be051af785383350663cf4d97007a537135903",
+        "isoDate": "2026-12-12T02:31:08+08:00"
+      },
+      "lastCommitted": {
+        "hash": "49be051af785383350663cf4d97007a537135903",
+        "isoDate": "2026-12-12T02:31:08+08:00"
+      }
+    },
+    "src/data/blog/anime/rest-in-peace-jun-maeda.md": {
+      "commitCount": 1,
+      "firstCommitted": {
+        "hash": "289ced401c153c1bc37e73a0ab05cc4e2feca4b0",
+        "isoDate": "2026-12-12T04:19:40+08:00"
+      },
+      "lastCommitted": {
+        "hash": "289ced401c153c1bc37e73a0ab05cc4e2feca4b0",
+        "isoDate": "2026-12-12T04:19:40+08:00"
+      }
+    },
     "src/data/pages/about.en.md": {
       "commitCount": 3,
       "firstCommitted": {
