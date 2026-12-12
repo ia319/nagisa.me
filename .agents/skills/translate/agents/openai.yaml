@@ -1,0 +1,4 @@
+interface:
+  display_name: "Translate"
+  short_description: "Translate prose while preserving the author's voice"
+  default_prompt: "Use $translate to translate this text into the requested languages, preserving my voice, rhythm, and deliberate omissions."
