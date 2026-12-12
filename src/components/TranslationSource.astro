@@ -66,6 +66,14 @@ if (translation && typeof Intl.DisplayNames === "function") {
             <bdi dir="ltr">{translation.model}</bdi>
           </dd>
         </div>
+        {translation.reasoningEffort && (
+          <div class="flex flex-wrap justify-end gap-x-1.5">
+            <dt>{t(locale, "translation.reasoningEffort")}</dt>
+            <dd class="m-0 min-w-0 wrap-anywhere">
+              <bdi dir="ltr">{translation.reasoningEffort}</bdi>
+            </dd>
+          </div>
+        )}
       </dl>
     </aside>
   )

@@ -24,11 +24,13 @@ const dictionaries = {
     ...UI_DICTIONARIES.en,
     "translation.sourceLanguage": "Langue source :",
     "translation.model": "Modèle de traduction :",
+    "translation.reasoningEffort": "Effort de raisonnement :",
   },
   ar: {
     ...UI_DICTIONARIES.en,
     "translation.sourceLanguage": "اللغة المصدر:",
     "translation.model": "نموذج الترجمة:",
+    "translation.reasoningEffort": "جهد الاستدلال:",
   },
   "pt-BR": { ...UI_DICTIONARIES.en },
   "zh-Hant": { ...UI_DICTIONARIES.zh },
@@ -147,6 +149,24 @@ test("renders localized labels, language names, and source links without a fixed
   }
 });
 
+test("shows localized reasoning effort only when the translation specifies it", async () => {
+  for (const [locale, label] of [
+    ["zh", "思考等级："],
+    ["en", "Reasoning effort:"],
+    ["fr", "Effort de raisonnement :"],
+    ["ar", "جهد الاستدلال:"],
+  ]) {
+    const translated = post(`guide.${locale}`, "pt-BR");
+    const without = await renderSource(translated, [translated], locale);
+    assert.ok(!without.includes(label));
+
+    translated.data.translation.reasoningEffort = "xhigh";
+    const html = await renderSource(translated, [translated], locale);
+    assert.ok(html.includes(label));
+    assert.match(html, /<bdi dir="ltr">xhigh<\/bdi>/);
+  }
+});
+
 test("omits original attribution and renders missing, draft, and self sources as text", async () => {
   const original = post("guide");
   assert.equal((await renderSource(original, [original], "fr")).trim(), "");
@@ -230,6 +250,7 @@ test("article layout shows provenance above Git metadata with either Git setting
   });
   const original = post("guide");
   const translated = post("guide.en", "fr");
+  translated.data.translation.reasoningEffort = "medium";
   for (const gitEnabled of [false, true]) {
     SITE.contentGitMeta.enabled = gitEnabled;
     const html = await container.renderToString(PostDetails, {
@@ -241,6 +262,8 @@ test("article layout shows provenance above Git metadata with either Git setting
       },
     });
     assert.ok(html.includes("Translated with:"));
+    assert.ok(html.includes("Reasoning effort:"));
+    assert.match(html, /<bdi dir="ltr">medium<\/bdi>/);
     assert.ok(html.includes('href="/fr/posts/guide"'));
     if (gitEnabled) {
       assert.ok(
@@ -253,7 +276,11 @@ test("article layout shows provenance above Git metadata with either Git setting
 
 test("requires attribution UI keys in every configured dictionary", () => {
   validateUiDictionaries(localeRegistry, UI_DICTIONARIES);
-  for (const key of ["translation.sourceLanguage", "translation.model"]) {
+  for (const key of [
+    "translation.sourceLanguage",
+    "translation.model",
+    "translation.reasoningEffort",
+  ]) {
     const incomplete = structuredClone(UI_DICTIONARIES);
     const locale = Object.keys(localeRegistry.locales).find(
       locale => locale !== localeRegistry.defaultLocale
